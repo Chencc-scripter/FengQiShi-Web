@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风栖市 - Roblox 城市角色扮演游戏</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFFFFF', 
+                        secondary: '#E2E8F0', // 浅灰文字（辅助层次）
+                        accent: '#94A3B8',    // 淡蓝灰（标签/小文字）
+                        dark: '#1E293B',
+                        cardDark: '#273449',  // 卡片深色背景（比页面深，显层次）
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .nav-link {
+                position: relative;
+            }
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: -4px;
+                left: 0;
+                background-color: #FFFFFF;
+                transition: width 0.3s ease;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+            .text-glow {
+                text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            }
+        }
+    </style>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 背景渐变优化：更柔和的深色过渡 */
+        .section-bg {
+            background-image: radial-gradient(circle at top right, rgba(45, 55, 72, 0.8), transparent 60%);
+        }
+        /* 图片遮罩：让文字更清晰 */
+        .img-overlay {
+            background: linear-gradient(to bottom, rgba(30, 41, 59, 0.2), rgba(30, 41, 59, 0.8));
+        }
+    </style>
+</head>
+<body class="bg-dark text-light font-sans">
+    <!-- 导航栏：取消菜单按钮图标 -->
+    <header id="navbar" class="fixed w-full z-50 bg-dark/90 backdrop-blur-md border-b border-gray-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-xl font-bold text-white text-glow">风栖市</a>
+                </div>
+                <!-- 桌面导航链接 -->
+                <div class="hidden sm:flex sm:space-x-8">
+                    <a href="#home" class="nav-link border-b-2 border-primary inline-flex items-center px-1 pt-1 text-sm font-medium text-white">
+                        首页
+                    </a>
+                    <a href="#intro" class="nav-link border-b-2 border-transparent inline-flex items-center px-1 pt-1 text-sm font-medium text-secondary hover:text-white">
+                        游戏介绍
+                    </a>
+                    <a href="#features" class="nav-link border-b-2 border-transparent inline-flex items-center px-1 pt-1 text-sm font-medium text-secondary hover:text-white">
+                        核心特色
+                    </a>
+                    <a href="#communities" class="nav-link border-b-2 border-transparent inline-flex items-center px-1 pt-1 text-sm font-medium text-secondary hover:text-white">
+                        官方社群
+                    </a>
+                </div>
+                <!-- 移动端菜单按钮：取消图标，仅文字 -->
+                <button type="button" class="sm:hidden inline-flex items-center justify-center px-3 py-1 rounded-md text-secondary hover:text-white hover:bg-cardDark focus:outline-none" id="mobile-menu-button">
+                    菜单
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-cardDark/95 backdrop-blur-md">
+                <a href="#home" class="block pl-3 pr-4 py-2 border-l-4 border-primary text-base font-medium text-white">
+                    首页
+                </a>
+                <a href="#intro" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-secondary hover:border-secondary hover:text-white">
+                    游戏介绍
+                </a>
+                <a href="#features" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-secondary hover:border-secondary hover:text-white">
+                    核心特色
+                </a>
+                <a href="#communities" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-secondary hover:border-secondary hover:text-white">
+                    官方社群
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 英雄区域 -->
+        <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-dark section-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-[clamp(2.2rem,5vw,3.2rem)] font-bold text-white text-glow leading-tight">
+                        风栖市 <span class="text-primary">城市RP</span>
+                    </h1>
+                    <p class="mt-6 max-w-2xl mx-auto text-xl text-secondary">
+                        原《City RP》正式更名升级，全新启动制作，打造Roblox沉浸式都市角色扮演体验
+                    </p>
+                    <p class="mt-4 max-w-xl mx-auto text-accent text-sm">
+                        场景优化 · 系统升级 · 社群同步
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 游戏介绍：规整文字排版 -->
+        <section id="intro" class="py-16 bg-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl font-bold text-white">游戏介绍</h2>
+                    <div class="mt-4 w-16 h-1 bg-primary mx-auto rounded-full"></div>
+                    <p class="mt-2 text-accent text-sm">Game Introduction</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-4">更名说明</h3>
+                            <p class="text-secondary leading-relaxed">
+                                原《City RP》游戏正式更名为《风栖市》，并放弃旧版开发，启动全新制作流程，旨在为玩家打造更具深度与沉浸感的都市角色扮演世界。
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-4">开发历程</h3>
+                            <p class="text-secondary leading-relaxed">
+                                项目于8月5日首次启动构思，现因体验升级需求，已重新开始制作，将全面优化场景细节、玩法系统与社交功能，后续进度将通过官方社群同步。
+                            </p>
+                        </div>
+                    </div>
+                    <!-- 卡片：简洁无图标 -->
+                    <div class="bg-cardDark rounded-xl overflow-hidden border border-gray-700/30">
+                        <div class="relative">
+                            <img src="https://picsum.photos/id/156/800/450" alt="风栖市 游戏场景" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 img-overlay"></div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-white mb-2">游戏定位</h3>
+                            <p class="text-secondary">
+                                基于Roblox平台的现代都市角色扮演游戏，玩家可在城市中体验多样职业、商业生态与社交互动，构建专属都市人生。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 核心特色：取消列表图标，规整文字间距 -->
+        <section id="features" class="py-16 bg-dark section-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl font-bold text-white">核心特色</h2>
+                    <div class="mt-4 w-16 h-1 bg-primary mx-auto rounded-full"></div>
+                    <p class="mt-2 text-accent text-sm">Core Features</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 卡片：取消所有图标，仅文字排版 -->
+                    <div class="bg-cardDark rounded-xl p-6 border border-gray-700/30 card-hover">
+                        <h3 class="text-lg font-semibold text-white mb-4">场景与生态</h3>
+                        <ul class="space-y-3 text-secondary pl-0">
+                            <li class="leading-relaxed">美式风格居民区，独栋住宅细节丰富</li>
+                            <li class="leading-relaxed">多品牌车店，福特、大众、奥迪等车辆还原</li>
+                            <li class="leading-relaxed">商业街集合华为、蜜雪冰城、麦当劳等品牌商铺</li>
+                            <li class="leading-relaxed">公交车起始站与国际超市，城市功能布局完整</li>
+                        </ul>
+                    </div>
+                    <div class="bg-cardDark rounded-xl p-6 border border-gray-700/30 card-hover">
+                        <h3 class="text-lg font-semibold text-white mb-4">玩法与系统</h3>
+                        <ul class="space-y-3 text-secondary pl-0">
+                            <li class="leading-relaxed">更开阔的探索边界，新增多处标志性区域</li>
+                            <li class="leading-relaxed">更开放的招聘系统，支持游戏内或官方群面试入职</li>
+                            <li class="leading-relaxed">更强悍的手机系统，集成自拍、导航、车辆管理等功能</li>
+                            <li class="leading-relaxed">更真实的社会事件与金钱系统，任务与开车可获取收益</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 官方社群：按钮无图标，规整卡片布局 -->
+        <section id="communities" class="py-16 bg-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl font-bold text-white">官方社群</h2>
+                    <div class="mt-4 w-16 h-1 bg-primary mx-auto rounded-full"></div>
+                    <p class="mt-2 text-accent text-sm">Official Community</p>
+                    <p class="mt-4 max-w-2xl mx-auto text-secondary">
+                        加入社群获取最新更新，与玩家、开发者交流
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 一群：取消图标，按钮仅文字 -->
+                    <div class="bg-cardDark rounded-xl p-6 border border-gray-700/30 card-hover">
+                        <h3 class="text-lg font-semibold text-white mb-4">FCRPC|风栖角色扮演社区（一群）</h3>
+                        <p class="text-accent text-sm mb-4">创建日期：2025-08-05</p>
+                        <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=uDzza0mCBbxnG%2BZrAcCxZGtnk%2Bod52B6hTUth%2BoIJEoDoU%2BZXWK9rfxWtAeFVVYV&busi_data=eyJncm91cENvZGUiOiIxMDU1ODgwOTU4IiwidG9rZW4iOiJFOUdRL0tuc0tDcWIxMWxRM1ZxZTlVMFBnTUVKdVQ4T29DTEYydXN1OXg2RlYxY0Y3emFlR0ZLbHBOeWQ0aWptIiwidWluIjoiMTI1OTc3NDU2MCJ9&data=GPrpssyRz7-4gfzRD8PX-jRVU_0EtKvwQzznQHRUFzWgTk4BRCuY5ZxQtxh9N4cfkvFkpHRzeCLoBKUxDqb2jQ&svctype=4&tempid=h5_group_info" 
+                           target="_blank" 
+                           class="block w-full text-center px-4 py-2 bg-primary text-dark font-medium rounded-lg hover:bg-primary/90 transition-colors">
+                            点击加入
+                        </a>
+                    </div>
+
+                    <!-- 二群 -->
+                    <div class="bg-cardDark rounded-xl p-6 border border-gray-700/30 card-hover">
+                        <h3 class="text-lg font-semibold text-white mb-4">FCRPC|风栖市角色扮演社区-2群</h3>
+                        <p class="text-accent text-sm mb-4">创建日期：2025-08-10</p>
+                        <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=v8GHPA75AF69JxSDuKLXc4PXbPudnoGUZH%2F6rbdqcjL%2Bh%2Bc456OvQw0H7gcSGWcx&busi_data=eyJncm91cENvZGUiOiI3NjU1MTQxNjkiLCJ0b2tlbiI6ImdNQmthTTFGa0E0Y04ydDFwSjRzWmczM1FVcHM1N1c3bGpyd3NDNG5nVzZ5RkZkL2tCUXNyZkVZWkFOMjFtTmIiLCJ1aW4iOiIxMjU5Nzc0NTYwIn0%3D&data=7X-F4lynt1lBVN1SInZB_b_qyINMsHWVyKYyRsY7zTG0K_P8NMVgEeZ1RS9NOgVH8B9QCbiNs5Zpce20DuVdNg&svctype=4&tempid=h5_group_info" 
+                           target="_blank" 
+                           class="block w-full text-center px-4 py-2 bg-primary text-dark font-medium rounded-lg hover:bg-primary/90 transition-colors">
+                            点击加入
+                        </a>
+                    </div>
+
+                    <!-- 官方频道 -->
+                    <div class="bg-cardDark rounded-xl p-6 border border-gray-700/30 card-hover">
+                        <h3 class="text-lg font-semibold text-white mb-4">FCRPC风栖资讯（官方频道）</h3>
+                        <p class="text-accent text-sm mb-4">创建日期：2025-10-04</p>
+                        <a href="https://pd.qq.com/s/2y91150yu?b=9" 
+                           target="_blank" 
+                           class="block w-full text-center px-4 py-2 bg-primary text-dark font-medium rounded-lg hover:bg-primary/90 transition-colors">
+                            点击进入
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 页脚 -->
+        <footer class="bg-dark py-8 border-t border-gray-700/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <p class="text-white font-medium">风栖市 - Roblox 城市角色扮演游戏</p>
+                    <p class="mt-2 text-accent text-sm">© 2025 FCRPC Studio. All Rights Reserved.</p>
+                    <p class="mt-4 text-gray-500 text-xs">
+                        本游戏基于Roblox平台开发，与Roblox Corporation无直接关联
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // 移动端菜单切换
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/95', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-dark/95', 'shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
